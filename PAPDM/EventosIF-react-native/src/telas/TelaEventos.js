@@ -9,19 +9,20 @@ import {
   StyleSheet,
 } from 'react-native';
 import { AppContexto } from '../contextos/AppContexto';
+import { useEventos } from '../contextos/EventosContexto';
 import { buscarEventosCampus } from '../dados/eventosCampus';
 import { PALETA_CLARA, PALETA_ESCURA } from '../tema/paleta';
 import CartaoEvento from '../componentes/CartaoEvento';
 
 export default function TelaEventos({ navigation }) {
   const { temaEscuro } = useContext(AppContexto);
-  const [eventos, setEventos] = useState([]);
+  const { eventos, setEventos } = useEventos();
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState(null);
   const [enviado, setEnviado] = useState(false);
   const [busca, setBusca] = useState('');
   const [inscricoes, setInscricoes] = useState([]);
-  const [eventoSelecionado, setEventoSelecionado] = useState(null);
+  const [eventoSelecionadoId, setEventoSelecionadoId] = useState(null);
 
   const carregarEventos = useCallback(async () => {
     setCarregando(true);
@@ -46,7 +47,7 @@ export default function TelaEventos({ navigation }) {
       }
       return [...atuais, evento];
     });
-    setEventoSelecionado(evento);
+    setEventoSelecionadoId(evento.id);
     setEnviado(true);
   };
 
@@ -55,6 +56,9 @@ export default function TelaEventos({ navigation }) {
     ? eventos.filter((ev) => ev.titulo.toLowerCase().includes(consulta))
     : eventos;
   const totalInscricoes = inscricoes.length;
+  const eventoSelecionado = eventos.find(
+    (evento) => evento.id === eventoSelecionadoId
+  );
   const cores = temaEscuro ? PALETA_ESCURA : PALETA_CLARA;
 
   console.log('[render] TelaEventos');
@@ -171,7 +175,7 @@ export default function TelaEventos({ navigation }) {
                 inscrito={inscricoes.some((ev) => ev.id === item.id)}
                 temaEscuro={temaEscuro}
                 aoInscrever={() => inscrever(item)}
-                aoAbrir={() => navigation.navigate('Detalhe', { evento: item })}
+                aoAbrir={(id) => navigation.navigate('Detalhe', { id })}
               />
             )}
           />

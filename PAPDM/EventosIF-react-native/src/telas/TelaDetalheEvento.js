@@ -1,12 +1,27 @@
 import { useContext } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
 import { AppContexto } from '../contextos/AppContexto';
+import { useEventos } from '../contextos/EventosContexto';
 import { PALETA_CLARA, PALETA_ESCURA } from '../tema/paleta';
 
 export default function TelaDetalheEvento({ route, navigation }) {
   const { temaEscuro } = useContext(AppContexto);
-  const evento = route.params.evento;
+  const { eventos } = useEventos();
+  const evento = eventos.find((item) => item.id === route?.params?.id);
   const cores = temaEscuro ? PALETA_ESCURA : PALETA_CLARA;
+
+  if (!evento) {
+    return (
+      <View style={[styles.tela, styles.naoEncontrado, { backgroundColor: cores.background }]}>
+        <Text style={[styles.titulo, { color: cores.onBackground }]}>
+          Evento não encontrado na lista atual.
+        </Text>
+        <TouchableOpacity onPress={() => navigation.goBack()}>
+          <Text style={[styles.textoTopo, { color: cores.primary }]}>Voltar</Text>
+        </TouchableOpacity>
+      </View>
+    );
+  }
 
   return (
     <View style={[styles.tela, { backgroundColor: cores.background }]}>
@@ -56,6 +71,7 @@ export default function TelaDetalheEvento({ route, navigation }) {
 
 const styles = StyleSheet.create({
   tela: { flex: 1 },
+  naoEncontrado: { justifyContent: 'center', alignItems: 'center', gap: 14, padding: 24 },
   barraSuperior: {
     flexDirection: 'row',
     alignItems: 'center',

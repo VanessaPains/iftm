@@ -6,6 +6,7 @@ import {
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { useContext } from 'react';
 import { AppContexto, AppProvedor } from './src/contextos/AppContexto';
+import { EventosProvedor } from './src/contextos/EventosContexto';
 import { PALETA_CLARA, PALETA_ESCURA } from './src/tema/paleta';
 import TelaEventos from './src/telas/TelaEventos';
 import TelaDetalheEvento from './src/telas/TelaDetalheEvento';
@@ -72,7 +73,9 @@ function NavegacaoEventosIF() {
 export default function App() {
   return (
     <AppProvedor>
-      <NavegacaoEventosIF />
+      <EventosProvedor>
+        <NavegacaoEventosIF />
+      </EventosProvedor>
     </AppProvedor>
   );
 }
