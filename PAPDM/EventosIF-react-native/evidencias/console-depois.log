@@ -1,0 +1,102 @@
+﻿12-11 17:42:44.438 10555 14374 I ReactNativeJS: Running "EventosIF" with {"rootTag":1,"initialProps":{},"fabric":true}
+12-11 17:42:45.094 10555 14374 I ReactNativeJS: [render] TelaEventos
+12-11 17:42:45.341 10555 14374 I ReactNativeJS: [render] TelaEventos
+12-11 17:42:45.787 10555 14374 I ReactNativeJS: [render] TelaEventos
+12-11 17:42:45.851 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-01'
+12-11 17:42:45.865 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-02'
+12-11 17:42:45.878 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-03'
+12-11 17:42:45.890 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-04'
+12-11 17:42:45.905 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-05'
+12-11 17:42:45.918 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-06'
+12-11 17:45:52.228 10555 14374 I ReactNativeJS: [render] TelaEventos
+12-11 17:46:00.828 10555 14374 I ReactNativeJS: [render] TelaEventos
+12-11 17:46:01.700 10555 14374 I ReactNativeJS: [render] TelaEventos
+12-11 17:46:02.745 10555 14374 I ReactNativeJS: [render] TelaEventos
+12-11 17:46:03.692 10555 14374 I ReactNativeJS: [render] TelaEventos
+12-11 17:49:18.352 10555 14374 I ReactNativeJS: [render] TelaEventos
+12-11 17:49:32.948 10555 14374 I ReactNativeJS: [render] TelaEventos
+12-11 17:49:32.990 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-03'
+12-11 17:49:52.240 10555 14374 I ReactNativeJS: [render] TelaEventos
+12-11 17:49:52.317 10555 14374 I ReactNativeJS: [render] TelaEventos
+12-11 17:49:52.784 10555 14374 I ReactNativeJS: [render] TelaEventos
+12-11 17:49:52.804 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-03'
+12-11 17:49:57.318 10555 14374 I ReactNativeJS: [render] TelaEventos
+12-11 17:49:57.331 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-01'
+12-11 17:49:57.347 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-02'
+12-11 17:49:57.414 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-04'
+12-11 17:49:57.436 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-05'
+12-11 17:49:57.448 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-06'
+12-11 17:50:01.797 10555 14374 I ReactNativeJS: [render] TelaEventos
+12-11 17:50:06.363 10555 14374 I ReactNativeJS: [render] TelaEventos
+12-11 17:50:06.378 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-01'
+12-11 17:50:06.401 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-02'
+12-11 17:50:06.429 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-03'
+12-11 17:50:06.443 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-04'
+12-11 17:50:06.465 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-05'
+12-11 17:50:06.484 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-06'
+12-11 17:52:05.168 10555 14374 I ReactNativeJS: [render] TelaEventos
+12-11 17:52:05.243 10555 14374 I ReactNativeJS: [render] TelaEventos
+12-11 17:52:05.692 10555 14374 I ReactNativeJS: [render] TelaEventos
+12-11 17:52:05.716 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-01'
+12-11 17:52:05.741 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-02'
+12-11 17:52:05.760 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-03'
+12-11 17:52:05.785 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-04'
+12-11 17:52:05.811 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-05'
+12-11 17:52:05.863 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-06'
+12-11 17:52:08.621 10555 14374 I ReactNativeJS: [render] TelaEventos
+12-11 17:52:12.048 10555 14374 I ReactNativeJS: [render] TelaEventos
+12-11 17:52:12.095 10555 14374 I ReactNativeJS: [render] TelaEventos
+12-11 17:52:12.557 10555 14374 I ReactNativeJS: [render] TelaEventos
+12-11 17:52:12.566 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-01'
+12-11 17:52:12.580 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-02'
+12-11 17:52:12.596 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-03'
+12-11 17:52:12.612 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-04'
+12-11 17:52:12.629 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-05'
+12-11 17:52:12.649 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-06'
+12-11 17:52:22.486 10555 14374 I ReactNativeJS: [render] TelaEventos
+12-11 17:52:26.030 10555 14374 I ReactNativeJS: [render] TelaEventos
+12-11 17:52:26.059 10555 14374 I ReactNativeJS: [render] TelaEventos
+12-11 17:52:26.525 10555 14374 I ReactNativeJS: [render] TelaEventos
+12-11 17:52:26.529 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-01'
+12-11 17:52:26.541 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-02'
+12-11 17:52:26.551 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-03'
+12-11 17:52:26.563 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-04'
+12-11 17:52:26.574 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-05'
+12-11 17:52:26.586 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-06'
+12-11 17:52:35.669 10555 14374 I ReactNativeJS: [render] TelaEventos
+12-11 17:52:38.881 10555 14374 I ReactNativeJS: [render] TelaEventos
+12-11 17:52:38.913 10555 14374 I ReactNativeJS: [render] TelaEventos
+12-11 17:52:39.377 10555 14374 I ReactNativeJS: [render] TelaEventos
+12-11 17:52:39.384 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-01'
+12-11 17:52:39.394 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-02'
+12-11 17:52:39.406 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-03'
+12-11 17:52:39.422 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-04'
+12-11 17:52:39.440 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-05'
+12-11 17:52:39.456 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-06'
+12-11 17:52:42.198 10555 14374 I ReactNativeJS: [render] TelaEventos
+12-11 17:52:45.583 10555 14374 I ReactNativeJS: [render] TelaEventos
+12-11 17:52:45.622 10555 14374 I ReactNativeJS: [render] TelaEventos
+12-11 17:52:46.074 10555 14374 I ReactNativeJS: [render] TelaEventos
+12-11 17:52:46.079 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-01'
+12-11 17:52:46.114 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-02'
+12-11 17:52:46.132 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-03'
+12-11 17:52:46.151 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-04'
+12-11 17:52:46.171 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-05'
+12-11 17:52:46.189 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-06'
+12-11 17:52:48.551 10555 14374 I ReactNativeJS: [render] TelaEventos
+12-11 17:58:06.363 10555 14374 I ReactNativeJS: [render] TelaEventos
+12-11 17:58:07.481 10555 14374 I ReactNativeJS: [render] TelaEventos
+12-11 17:58:08.218 10555 14374 I ReactNativeJS: [render] TelaEventos
+12-11 17:58:08.279 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-01'
+12-11 17:58:08.346 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-02'
+12-11 17:58:08.375 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-03'
+12-11 17:58:08.414 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-04'
+12-11 17:58:08.459 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-05'
+12-11 17:58:08.519 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-06'
+12-11 17:58:18.771 10555 14374 I ReactNativeJS: [render] TelaEventos
+12-11 17:58:18.797 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-01'
+12-11 17:58:18.823 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-02'
+12-11 17:58:18.836 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-03'
+12-11 17:58:18.848 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-04'
+12-11 17:58:18.856 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-05'
+12-11 17:58:18.866 10555 14374 I ReactNativeJS: '[render] CartaoEvento', 'evt-06'
