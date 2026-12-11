@@ -70,6 +70,10 @@ export default function TelaEventos({ navigation }) {
     (id, vagas) => inscrever(id, vagas),
     [inscrever]
   );
+  const aoAbrir = useCallback(
+    (id) => navigation.navigate('Detalhe', { id }),
+    [navigation]
+  );
 
   console.log('[render] TelaEventos');
 
@@ -196,7 +200,7 @@ export default function TelaEventos({ navigation }) {
                 inscrito={inscricaoIds.includes(item.id)}
                 temaEscuro={temaEscuro}
                 aoInscrever={aoInscrever}
-                aoAbrir={(id) => navigation.navigate('Detalhe', { id })}
+                aoAbrir={aoAbrir}
               />
             )}
           />
