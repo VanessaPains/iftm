@@ -40,8 +40,12 @@ export default function TelaEventos({ navigation }) {
   }, [carregarEventos]);
 
   const inscrever = (evento) => {
-    inscricoes.push(evento);
-    setInscricoes(inscricoes);
+    setInscricoes((atuais) => {
+      if (atuais.some((inscrito) => inscrito.id === evento.id)) {
+        return atuais;
+      }
+      return [...atuais, evento];
+    });
     setEventoSelecionado(evento);
     setEnviado(true);
   };
