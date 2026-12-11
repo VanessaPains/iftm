@@ -2,6 +2,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useReducer,
   useRef,
   useState,
@@ -22,30 +23,67 @@ export function EventosProvedor({ children }) {
   );
   const [simularErroServidor, setSimularErroServidor] = useState(false);
   const simularErroRef = useRef(false);
+  const controladorAtivoRef = useRef(null);
 
-  const carregarEventos = useCallback(async (erroOverride) => {
-    dispatch({ tipo: ACOES_EVENTOS.CARREGANDO });
-    try {
-      const dados = await buscarEventosCampus({
-        simularErro:
-          erroOverride !== undefined ? erroOverride : simularErroRef.current,
-      });
-      dispatch({ tipo: ACOES_EVENTOS.SUCESSO, dados });
-    } catch (e) {
-      dispatch({
-        tipo: ACOES_EVENTOS.FALHA,
-        mensagem: e.message || 'Erro desconhecido ao consultar eventos.',
-      });
-    }
-  }, []);
+  const carregarEventos = useCallback(
+    async (signalExterno, erroOverride) => {
+      controladorAtivoRef.current?.abort();
+      const controladorInterno = new AbortController();
+      controladorAtivoRef.current = controladorInterno;
+      const cancelar = () => controladorInterno.abort();
+
+      if (signalExterno?.aborted) {
+        cancelar();
+      } else {
+        signalExterno?.addEventListener('abort', cancelar, { once: true });
+      }
+
+      if (controladorInterno.signal.aborted) {
+        if (controladorAtivoRef.current === controladorInterno) {
+          controladorAtivoRef.current = null;
+        }
+        return;
+      }
+      dispatch({ tipo: ACOES_EVENTOS.CARREGANDO });
+      try {
+        const dados = await buscarEventosCampus({
+          signal: controladorInterno.signal,
+          simularErro:
+            erroOverride !== undefined ? erroOverride : simularErroRef.current,
+        });
+        if (!controladorInterno.signal.aborted) {
+          dispatch({ tipo: ACOES_EVENTOS.SUCESSO, dados });
+        }
+      } catch (e) {
+        if (controladorInterno.signal.aborted || e.name === 'AbortError') {
+          return;
+        }
+        dispatch({
+          tipo: ACOES_EVENTOS.FALHA,
+          mensagem: e.message || 'Erro desconhecido ao consultar eventos.',
+        });
+      } finally {
+        signalExterno?.removeEventListener('abort', cancelar);
+        if (controladorAtivoRef.current === controladorInterno) {
+          controladorAtivoRef.current = null;
+        }
+      }
+    },
+    []
+  );
 
   const definirSimulacaoErro = useCallback(
-    (ativo) => {
+    (ativo, signalExterno) => {
       simularErroRef.current = ativo;
       setSimularErroServidor(ativo);
-      carregarEventos(ativo);
+      carregarEventos(signalExterno, ativo);
     },
     [carregarEventos]
+  );
+
+  useEffect(
+    () => () => controladorAtivoRef.current?.abort(),
+    []
   );
 
   return (

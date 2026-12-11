@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
 import {
   View,
   Text,
@@ -8,6 +8,7 @@ import {
   TouchableOpacity,
   StyleSheet,
 } from 'react-native';
+import { useIsFocused } from '@react-navigation/native';
 import { AppContexto } from '../contextos/AppContexto';
 import { useEventos } from '../contextos/EventosContexto';
 import { PALETA_CLARA, PALETA_ESCURA } from '../tema/paleta';
@@ -15,6 +16,8 @@ import CartaoEvento from '../componentes/CartaoEvento';
 
 export default function TelaEventos({ navigation }) {
   const { temaEscuro } = useContext(AppContexto);
+  const emFoco = useIsFocused();
+  const controladorTelaRef = useRef(null);
   const {
     status,
     eventos,
@@ -27,8 +30,20 @@ export default function TelaEventos({ navigation }) {
   const [eventoSelecionadoId, setEventoSelecionadoId] = useState(null);
 
   useEffect(() => {
-    carregarEventos();
-  }, [carregarEventos]);
+    if (!emFoco) return undefined;
+    const controlador = new AbortController();
+    controladorTelaRef.current = controlador;
+    carregarEventos(controlador.signal);
+    return () => {
+      controlador.abort();
+      if (controladorTelaRef.current === controlador) {
+        controladorTelaRef.current = null;
+      }
+    };
+  }, [emFoco, carregarEventos]);
+
+  const recarregarEventos = () =>
+    carregarEventos(controladorTelaRef.current?.signal);
 
   const inscrever = (evento) => {
     setInscricoes((atuais) => {
@@ -78,7 +93,7 @@ export default function TelaEventos({ navigation }) {
             </Text>
           </View>
           <TouchableOpacity
-            onPress={carregarEventos}
+            onPress={recarregarEventos}
             style={styles.botaoRecarregar}
             accessibilityLabel="Recarregar eventos"
             activeOpacity={0.75}
@@ -138,7 +153,14 @@ export default function TelaEventos({ navigation }) {
       {status === 'falha' && (
         <View style={styles.centralizado}>
           <Text style={{ color: cores.secondary }}>Falha ao carregar: {erro}</Text>
-          <TouchableOpacity onPress={() => definirSimulacaoErro(false)}>
+          <TouchableOpacity
+            onPress={() =>
+              definirSimulacaoErro(
+                false,
+                controladorTelaRef.current?.signal
+              )
+            }
+          >
             <Text style={{ color: cores.primary, marginTop: 12 }}>
               Tentar novamente
             </Text>
