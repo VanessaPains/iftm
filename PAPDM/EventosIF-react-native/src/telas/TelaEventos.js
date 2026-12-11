@@ -1,4 +1,10 @@
-import { useContext, useEffect, useRef, useState } from 'react';
+import {
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import {
   View,
   Text,
@@ -11,6 +17,9 @@ import {
 import { useIsFocused } from '@react-navigation/native';
 import { AppContexto } from '../contextos/AppContexto';
 import { useEventos } from '../contextos/EventosContexto';
+import {
+  useInscricoes,
+} from '../contextos/InscricoesContexto';
 import { PALETA_CLARA, PALETA_ESCURA } from '../tema/paleta';
 import CartaoEvento from '../componentes/CartaoEvento';
 
@@ -25,9 +34,13 @@ export default function TelaEventos({ navigation }) {
     carregarEventos,
     definirSimulacaoErro,
   } = useEventos();
+  const {
+    inscricaoIds,
+    ultimoEventoConfirmadoId,
+    inscrever,
+    limparConfirmacao,
+  } = useInscricoes();
   const [busca, setBusca] = useState('');
-  const [inscricoes, setInscricoes] = useState([]);
-  const [eventoSelecionadoId, setEventoSelecionadoId] = useState(null);
 
   useEffect(() => {
     if (!emFoco) return undefined;
@@ -45,25 +58,19 @@ export default function TelaEventos({ navigation }) {
   const recarregarEventos = () =>
     carregarEventos(controladorTelaRef.current?.signal);
 
-  const inscrever = (evento) => {
-    setInscricoes((atuais) => {
-      if (atuais.some((inscrito) => inscrito.id === evento.id)) {
-        return atuais;
-      }
-      return [...atuais, evento];
-    });
-    setEventoSelecionadoId(evento.id);
-  };
-
   const consulta = busca.trim().toLowerCase();
   const eventosFiltrados = consulta
     ? eventos.filter((ev) => ev.titulo.toLowerCase().includes(consulta))
     : eventos;
-  const totalInscricoes = inscricoes.length;
+  const totalInscricoes = inscricaoIds.length;
   const eventoSelecionado = eventos.find(
-    (evento) => evento.id === eventoSelecionadoId
+    (evento) => evento.id === ultimoEventoConfirmadoId
   );
   const cores = temaEscuro ? PALETA_ESCURA : PALETA_CLARA;
+  const aoInscrever = useCallback(
+    (id, vagas) => inscrever(id, vagas),
+    [inscrever]
+  );
 
   console.log('[render] TelaEventos');
 
@@ -139,6 +146,11 @@ export default function TelaEventos({ navigation }) {
           <Text style={[styles.textoAviso, { color: cores.onPrimaryContainer }]}>
             ✓ Inscrição confirmada em {eventoSelecionado.titulo}
           </Text>
+          <TouchableOpacity onPress={limparConfirmacao}>
+            <Text style={{ color: cores.onPrimaryContainer, paddingLeft: 8 }}>
+              ✕
+            </Text>
+          </TouchableOpacity>
         </View>
       )}
 
@@ -182,9 +194,9 @@ export default function TelaEventos({ navigation }) {
             renderItem={({ item }) => (
               <CartaoEvento
                 evento={item}
-                inscrito={inscricoes.some((ev) => ev.id === item.id)}
+                inscrito={inscricaoIds.includes(item.id)}
                 temaEscuro={temaEscuro}
-                aoInscrever={() => inscrever(item)}
+                aoInscrever={aoInscrever}
                 aoAbrir={(id) => navigation.navigate('Detalhe', { id })}
               />
             )}

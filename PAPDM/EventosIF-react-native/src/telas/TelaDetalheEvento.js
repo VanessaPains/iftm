@@ -2,11 +2,13 @@ import { useContext } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
 import { AppContexto } from '../contextos/AppContexto';
 import { useEventos } from '../contextos/EventosContexto';
+import { useInscricoes } from '../contextos/InscricoesContexto';
 import { PALETA_CLARA, PALETA_ESCURA } from '../tema/paleta';
 
 export default function TelaDetalheEvento({ route, navigation }) {
   const { temaEscuro } = useContext(AppContexto);
   const { eventos } = useEventos();
+  const { inscricaoIds, inscrever, cancelar } = useInscricoes();
   const evento = eventos.find((item) => item.id === route?.params?.id);
   const cores = temaEscuro ? PALETA_ESCURA : PALETA_CLARA;
 
@@ -22,6 +24,12 @@ export default function TelaDetalheEvento({ route, navigation }) {
       </View>
     );
   }
+
+  const inscrito = inscricaoIds.includes(evento.id);
+  const vagasRestantes = Math.max(
+    0,
+    evento.vagasDisponiveis - (inscrito ? 1 : 0)
+  );
 
   return (
     <View style={[styles.tela, { backgroundColor: cores.background }]}>
@@ -55,7 +63,7 @@ export default function TelaDetalheEvento({ route, navigation }) {
             📅 {evento.data} · 🕒 {evento.horario}
           </Text>
           <Text style={{ color: cores.onSurface }}>
-            Vagas restantes: {evento.vagasDisponiveis}
+            Vagas restantes: {vagasRestantes}
           </Text>
         </View>
         <Text style={[styles.subtitulo, { color: cores.onBackground }]}>
@@ -64,6 +72,26 @@ export default function TelaDetalheEvento({ route, navigation }) {
         <Text style={[styles.descricao, { color: cores.onSurfaceVariant }]}>
           {evento.descricao}
         </Text>
+        {inscrito ? (
+          <TouchableOpacity
+            onPress={() => cancelar(evento.id)}
+            style={[styles.botao, { borderColor: cores.secondary }]}
+          >
+            <Text style={{ color: cores.secondary, fontWeight: '700' }}>
+              Cancelar inscrição
+            </Text>
+          </TouchableOpacity>
+        ) : (
+          <TouchableOpacity
+            disabled={vagasRestantes <= 0}
+            onPress={() => inscrever(evento.id, evento.vagasDisponiveis)}
+            style={[styles.botao, { backgroundColor: cores.primary }]}
+          >
+            <Text style={{ color: cores.onPrimary, fontWeight: '700' }}>
+              {vagasRestantes > 0 ? 'Inscrever' : 'Evento lotado'}
+            </Text>
+          </TouchableOpacity>
+        )}
       </ScrollView>
     </View>
   );
@@ -92,4 +120,11 @@ const styles = StyleSheet.create({
   },
   subtitulo: { fontSize: 17, fontWeight: '700' },
   descricao: { fontSize: 15, lineHeight: 22 },
+  botao: {
+    minHeight: 48,
+    borderRadius: 24,
+    borderWidth: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
 });

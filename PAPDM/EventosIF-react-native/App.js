@@ -7,6 +7,10 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { useContext } from 'react';
 import { AppContexto, AppProvedor } from './src/contextos/AppContexto';
 import { EventosProvedor } from './src/contextos/EventosContexto';
+import {
+  InscricoesProvedor,
+  useInscricoes,
+} from './src/contextos/InscricoesContexto';
 import { PALETA_CLARA, PALETA_ESCURA } from './src/tema/paleta';
 import TelaEventos from './src/telas/TelaEventos';
 import TelaDetalheEvento from './src/telas/TelaDetalheEvento';
@@ -17,6 +21,7 @@ const Abas = createBottomTabNavigator();
 
 function NavegacaoEventosIF() {
   const { temaEscuro } = useContext(AppContexto);
+  const { inscricaoIds } = useInscricoes();
   const cores = temaEscuro ? PALETA_ESCURA : PALETA_CLARA;
 
   const temaNavegacao = {
@@ -53,7 +58,11 @@ function NavegacaoEventosIF() {
         <Abas.Screen
           name="Inscricoes"
           component={TelaMinhasInscricoes}
-          options={{ title: 'Minhas inscrições' }}
+          options={{
+            title: 'Minhas inscrições',
+            tabBarBadge:
+              inscricaoIds.length > 0 ? inscricaoIds.length : undefined,
+          }}
         />
         <Abas.Screen
           name="Preferencias"
@@ -74,7 +83,9 @@ export default function App() {
   return (
     <AppProvedor>
       <EventosProvedor>
-        <NavegacaoEventosIF />
+        <InscricoesProvedor>
+          <NavegacaoEventosIF />
+        </InscricoesProvedor>
       </EventosProvedor>
     </AppProvedor>
   );

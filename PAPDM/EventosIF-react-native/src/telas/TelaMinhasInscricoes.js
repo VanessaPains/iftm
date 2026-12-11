@@ -1,12 +1,11 @@
-import { useState } from 'react';
 import { View, Text, FlatList, TouchableOpacity, StyleSheet } from 'react-native';
+import { useEventos } from '../contextos/EventosContexto';
+import { useInscricoes } from '../contextos/InscricoesContexto';
 
 export default function TelaMinhasInscricoes() {
-  const [inscricoes, setInscricoes] = useState([]);
-
-  const cancelar = (id) => {
-    setInscricoes((atuais) => atuais.filter((item) => item.id !== id));
-  };
+  const { eventos } = useEventos();
+  const { inscricaoIds, cancelar } = useInscricoes();
+  const inscricoes = eventos.filter((evento) => inscricaoIds.includes(evento.id));
 
   console.log('[render] TelaMinhasInscricoes');
 
@@ -14,7 +13,7 @@ export default function TelaMinhasInscricoes() {
     <View style={styles.container}>
       <View style={styles.cabecalho}>
         <Text style={styles.titulo}>
-          Minhas inscrições ({inscricoes.length})
+          Minhas inscrições ({inscricaoIds.length})
         </Text>
         <Text style={styles.subtitulo}>
           Vagas reservadas na sua agenda do campus
