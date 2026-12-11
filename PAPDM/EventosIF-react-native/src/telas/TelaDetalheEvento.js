@@ -1,12 +1,11 @@
-import { useContext } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
-import { AppContexto } from '../contextos/AppContexto';
 import { useEventos } from '../contextos/EventosContexto';
 import { useInscricoes } from '../contextos/InscricoesContexto';
+import { useTema } from '../contextos/TemaContexto';
 import { PALETA_CLARA, PALETA_ESCURA } from '../tema/paleta';
 
 export default function TelaDetalheEvento({ route, navigation }) {
-  const { temaEscuro } = useContext(AppContexto);
+  const { temaEscuro } = useTema();
   const { eventos } = useEventos();
   const { inscricaoIds, inscrever, cancelar } = useInscricoes();
   const evento = eventos.find((item) => item.id === route?.params?.id);

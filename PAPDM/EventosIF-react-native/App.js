@@ -4,8 +4,8 @@ import {
   DarkTheme,
 } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { useContext } from 'react';
-import { AppContexto, AppProvedor } from './src/contextos/AppContexto';
+import { useTema, TemaProvedor } from './src/contextos/TemaContexto';
+import { SessaoProvedor } from './src/contextos/SessaoContexto';
 import { EventosProvedor } from './src/contextos/EventosContexto';
 import {
   InscricoesProvedor,
@@ -20,7 +20,7 @@ import TelaPreferencias from './src/telas/TelaPreferencias';
 const Abas = createBottomTabNavigator();
 
 function NavegacaoEventosIF() {
-  const { temaEscuro } = useContext(AppContexto);
+  const { temaEscuro } = useTema();
   const { inscricaoIds } = useInscricoes();
   const cores = temaEscuro ? PALETA_ESCURA : PALETA_CLARA;
 
@@ -81,12 +81,14 @@ function NavegacaoEventosIF() {
 
 export default function App() {
   return (
-    <AppProvedor>
-      <EventosProvedor>
-        <InscricoesProvedor>
-          <NavegacaoEventosIF />
-        </InscricoesProvedor>
-      </EventosProvedor>
-    </AppProvedor>
+    <TemaProvedor>
+      <SessaoProvedor>
+        <EventosProvedor>
+          <InscricoesProvedor>
+            <NavegacaoEventosIF />
+          </InscricoesProvedor>
+        </EventosProvedor>
+      </SessaoProvedor>
+    </TemaProvedor>
   );
 }

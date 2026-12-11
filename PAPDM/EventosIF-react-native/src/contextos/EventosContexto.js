@@ -3,6 +3,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useMemo,
   useReducer,
   useRef,
   useState,
@@ -86,17 +87,27 @@ export function EventosProvedor({ children }) {
     []
   );
 
+  const valor = useMemo(
+    () => ({
+      status: estado.status,
+      eventos: estado.eventos,
+      erro: estado.erro,
+      simularErroServidor,
+      carregarEventos,
+      definirSimulacaoErro,
+    }),
+    [
+      estado.status,
+      estado.eventos,
+      estado.erro,
+      simularErroServidor,
+      carregarEventos,
+      definirSimulacaoErro,
+    ]
+  );
+
   return (
-    <EventosContexto.Provider
-      value={{
-        status: estado.status,
-        eventos: estado.eventos,
-        erro: estado.erro,
-        simularErroServidor,
-        carregarEventos,
-        definirSimulacaoErro,
-      }}
-    >
+    <EventosContexto.Provider value={valor}>
       {children}
     </EventosContexto.Provider>
   );

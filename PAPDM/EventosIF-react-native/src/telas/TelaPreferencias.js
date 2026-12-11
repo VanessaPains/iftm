@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -8,13 +8,14 @@ import {
   ScrollView,
   StyleSheet,
 } from 'react-native';
-import { AppContexto } from '../contextos/AppContexto';
 import { useEventos } from '../contextos/EventosContexto';
+import { useSessao } from '../contextos/SessaoContexto';
+import { useTema } from '../contextos/TemaContexto';
 import { PALETA_CLARA, PALETA_ESCURA } from '../tema/paleta';
 
 export default function TelaPreferencias() {
-  const { temaEscuro, setTemaEscuro, usuario, setUsuario } =
-    useContext(AppContexto);
+  const { temaEscuro, setTemaEscuro } = useTema();
+  const { usuario, atualizarSessao, entrarComoVisitante } = useSessao();
   const { simularErroServidor, definirSimulacaoErro } = useEventos();
   const [nomeInput, setNomeInput] = useState(usuario.nome);
   const [matriculaInput, setMatriculaInput] = useState(usuario.matricula || '');
@@ -26,11 +27,7 @@ export default function TelaPreferencias() {
   }, [usuario.nome, usuario.matricula]);
 
   const salvar = () => {
-    setUsuario((atual) => ({
-      ...atual,
-      nome: nomeInput.trim() || 'Visitante',
-      matricula: matriculaInput.trim() || null,
-    }));
+    atualizarSessao(nomeInput, matriculaInput);
   };
 
   return (
@@ -96,6 +93,18 @@ export default function TelaPreferencias() {
             Salvar sessão
           </Text>
         </TouchableOpacity>
+        <TouchableOpacity
+          onPress={() => {
+            entrarComoVisitante();
+            setNomeInput('Visitante');
+            setMatriculaInput('');
+          }}
+          style={[styles.botaoVisitante, { borderColor: cores.outline }]}
+        >
+          <Text style={{ color: cores.primary, fontWeight: '700' }}>
+            Visitante
+          </Text>
+        </TouchableOpacity>
       </View>
       <View
         style={[
@@ -146,6 +155,13 @@ const styles = StyleSheet.create({
   botaoSalvar: {
     minHeight: 46,
     borderRadius: 23,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  botaoVisitante: {
+    minHeight: 46,
+    borderRadius: 23,
+    borderWidth: 1,
     justifyContent: 'center',
     alignItems: 'center',
   },

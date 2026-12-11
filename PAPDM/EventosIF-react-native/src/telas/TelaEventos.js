@@ -1,6 +1,5 @@
 import {
   useCallback,
-  useContext,
   useEffect,
   useRef,
   useState,
@@ -15,16 +14,16 @@ import {
   StyleSheet,
 } from 'react-native';
 import { useIsFocused } from '@react-navigation/native';
-import { AppContexto } from '../contextos/AppContexto';
 import { useEventos } from '../contextos/EventosContexto';
 import {
   useInscricoes,
 } from '../contextos/InscricoesContexto';
+import { useTema } from '../contextos/TemaContexto';
 import { PALETA_CLARA, PALETA_ESCURA } from '../tema/paleta';
 import CartaoEvento from '../componentes/CartaoEvento';
 
 export default function TelaEventos({ navigation }) {
-  const { temaEscuro } = useContext(AppContexto);
+  const { temaEscuro } = useTema();
   const emFoco = useIsFocused();
   const controladorTelaRef = useRef(null);
   const {
