@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState, useCallback } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -10,31 +10,21 @@ import {
 } from 'react-native';
 import { AppContexto } from '../contextos/AppContexto';
 import { useEventos } from '../contextos/EventosContexto';
-import { buscarEventosCampus } from '../dados/eventosCampus';
 import { PALETA_CLARA, PALETA_ESCURA } from '../tema/paleta';
 import CartaoEvento from '../componentes/CartaoEvento';
 
 export default function TelaEventos({ navigation }) {
   const { temaEscuro } = useContext(AppContexto);
-  const { eventos, setEventos } = useEventos();
-  const [carregando, setCarregando] = useState(true);
-  const [erro, setErro] = useState(null);
-  const [enviado, setEnviado] = useState(false);
+  const {
+    status,
+    eventos,
+    erro,
+    carregarEventos,
+    definirSimulacaoErro,
+  } = useEventos();
   const [busca, setBusca] = useState('');
   const [inscricoes, setInscricoes] = useState([]);
   const [eventoSelecionadoId, setEventoSelecionadoId] = useState(null);
-
-  const carregarEventos = useCallback(async () => {
-    setCarregando(true);
-    setErro(null);
-    try {
-      setEventos(await buscarEventosCampus());
-    } catch (e) {
-      setErro(e.message || 'Erro desconhecido ao consultar eventos.');
-    } finally {
-      setCarregando(false);
-    }
-  }, []);
 
   useEffect(() => {
     carregarEventos();
@@ -48,7 +38,6 @@ export default function TelaEventos({ navigation }) {
       return [...atuais, evento];
     });
     setEventoSelecionadoId(evento.id);
-    setEnviado(true);
   };
 
   const consulta = busca.trim().toLowerCase();
@@ -125,7 +114,7 @@ export default function TelaEventos({ navigation }) {
         )}
       </View>
 
-      {enviado && eventoSelecionado && (
+      {eventoSelecionado && (
         <View
           style={[
             styles.bannerAviso,
@@ -138,7 +127,7 @@ export default function TelaEventos({ navigation }) {
         </View>
       )}
 
-      {carregando && (
+      {status === 'carregando' && (
         <View style={styles.centralizado}>
           <ActivityIndicator size="large" color={cores.primary} />
           <Text style={{ color: cores.onSurfaceVariant, marginTop: 10 }}>
@@ -146,18 +135,17 @@ export default function TelaEventos({ navigation }) {
           </Text>
         </View>
       )}
-      {!carregando && erro && (
+      {status === 'falha' && (
         <View style={styles.centralizado}>
           <Text style={{ color: cores.secondary }}>Falha ao carregar: {erro}</Text>
-          <TouchableOpacity onPress={carregarEventos}>
+          <TouchableOpacity onPress={() => definirSimulacaoErro(false)}>
             <Text style={{ color: cores.primary, marginTop: 12 }}>
               Tentar novamente
             </Text>
           </TouchableOpacity>
         </View>
       )}
-      {!carregando &&
-        !erro &&
+      {status === 'sucesso' &&
         (eventosFiltrados.length === 0 ? (
           <View style={styles.centralizado}>
             <Text style={[styles.textoVazio, { color: cores.onSurfaceVariant }]}>

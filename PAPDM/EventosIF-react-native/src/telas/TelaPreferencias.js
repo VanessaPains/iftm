@@ -9,11 +9,13 @@ import {
   StyleSheet,
 } from 'react-native';
 import { AppContexto } from '../contextos/AppContexto';
+import { useEventos } from '../contextos/EventosContexto';
 import { PALETA_CLARA, PALETA_ESCURA } from '../tema/paleta';
 
 export default function TelaPreferencias() {
   const { temaEscuro, setTemaEscuro, usuario, setUsuario } =
     useContext(AppContexto);
+  const { simularErroServidor, definirSimulacaoErro } = useEventos();
   const [nomeInput, setNomeInput] = useState(usuario.nome);
   const [matriculaInput, setMatriculaInput] = useState(usuario.matricula || '');
   const cores = temaEscuro ? PALETA_ESCURA : PALETA_CLARA;
@@ -94,6 +96,27 @@ export default function TelaPreferencias() {
             Salvar sessão
           </Text>
         </TouchableOpacity>
+      </View>
+      <View
+        style={[
+          styles.cartao,
+          { backgroundColor: cores.surfaceVariant, borderColor: cores.outline },
+        ]}
+      >
+        <View style={styles.linhaSwitch}>
+          <View style={styles.textoCol}>
+            <Text style={[styles.itemTitulo, { color: cores.onSurfaceVariant }]}>
+              Simular falha do servidor
+            </Text>
+            <Text style={[styles.itemDesc, { color: cores.onSurfaceVariant }]}>
+              Testa os estados de carregamento e falha da agenda.
+            </Text>
+          </View>
+          <Switch
+            value={simularErroServidor}
+            onValueChange={definirSimulacaoErro}
+          />
+        </View>
       </View>
     </ScrollView>
   );

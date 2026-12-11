@@ -1,12 +1,64 @@
-import { createContext, useContext, useState } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useReducer,
+  useRef,
+  useState,
+} from 'react';
+import { buscarEventosCampus } from '../dados/eventosCampus';
+import {
+  ACOES_EVENTOS,
+  ESTADO_INICIAL_EVENTOS,
+  eventosRedutor,
+} from '../redutores/eventosRedutor';
 
 const EventosContexto = createContext(null);
 
 export function EventosProvedor({ children }) {
-  const [eventos, setEventos] = useState([]);
+  const [estado, dispatch] = useReducer(
+    eventosRedutor,
+    ESTADO_INICIAL_EVENTOS
+  );
+  const [simularErroServidor, setSimularErroServidor] = useState(false);
+  const simularErroRef = useRef(false);
+
+  const carregarEventos = useCallback(async (erroOverride) => {
+    dispatch({ tipo: ACOES_EVENTOS.CARREGANDO });
+    try {
+      const dados = await buscarEventosCampus({
+        simularErro:
+          erroOverride !== undefined ? erroOverride : simularErroRef.current,
+      });
+      dispatch({ tipo: ACOES_EVENTOS.SUCESSO, dados });
+    } catch (e) {
+      dispatch({
+        tipo: ACOES_EVENTOS.FALHA,
+        mensagem: e.message || 'Erro desconhecido ao consultar eventos.',
+      });
+    }
+  }, []);
+
+  const definirSimulacaoErro = useCallback(
+    (ativo) => {
+      simularErroRef.current = ativo;
+      setSimularErroServidor(ativo);
+      carregarEventos(ativo);
+    },
+    [carregarEventos]
+  );
 
   return (
-    <EventosContexto.Provider value={{ eventos, setEventos }}>
+    <EventosContexto.Provider
+      value={{
+        status: estado.status,
+        eventos: estado.eventos,
+        erro: estado.erro,
+        simularErroServidor,
+        carregarEventos,
+        definirSimulacaoErro,
+      }}
+    >
       {children}
     </EventosContexto.Provider>
   );
